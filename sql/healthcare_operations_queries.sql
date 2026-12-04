@@ -102,6 +102,18 @@ from patient_cleaned
 group by year
 order by year;
 
+-- Q1.3 Comparable Year-over-Year Patient Volume
+-- Compare April through October for both years
+-- to reduce seasonal bias and ensure equal reporting periods.
+SELECT
+    EXTRACT(year FROM patient_admission_date) AS year,
+    COUNT(*) AS patient_volume
+FROM patient_cleaned
+    WHERE EXTRACT(month FROM patient_admission_date)
+      BETWEEN 4 AND 10
+GROUP BY year
+ORDER BY year;
+
 --Q2 How does patient volume vary by visit type (Emergency vs Walk-in vs Scheduled)?
 select visit_type, count(*) as total_patients
 from patient_cleaned
